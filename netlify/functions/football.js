@@ -2115,6 +2115,133 @@ function findPreviousAndNextMatch(
    GLAVNA NETLIFY FUNKCIJA
 ================================================== */
 
+/* ==================================================
+   AUTOMATSKI IZBOR AKTUELNE TABELE
+================================================== */
+
+async function fetchLatestStandings(leagueHtml, clubHtml) {
+    const initialStandings = parseStandings(leagueHtml);
+
+    const playedMatches = parseClubGames(
+        clubHtml,
+        "finished"
+    );
+
+    const initialObilic = initialStandings.find(
+        row => row.clubId === CLUB_ID
+    );
+
+    const knownPlayed = Math.max(
+        playedMatches.length,
+        initialObilic?.played || 0
+    );
+
+    // Liga ima 26 kola.
+    // U svakom kolu jedan tim je slobodan,
+    // zato proveravamo i naredna kola.
+    const roundNumbers = [...new Set([
+        knownPlayed + 1,
+        knownPlayed + 2
+    ])].filter(
+        round => round >= 1 && round <= 26
+    );
+
+    const candidates = [{
+        label: "osnovna stranica",
+        standings: initialStandings
+    }];
+
+    const responses = await Promise.allSettled(
+        roundNumbers.map(async round => {
+            const response = await fetchWithRetry(
+                `${LEAGUE_URL}/round/${round}`,
+                {
+                    headers: REQUEST_HEADERS
+                },
+                `Srbijasport ${round}. kolo`,
+                2
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    `Kolo ${round}: HTTP ${response.status}`
+                );
+            }
+
+            return {
+                label: `${round}. kolo`,
+                standings: parseStandings(
+                    await response.text()
+                )
+            };
+        })
+    );
+
+    for (const response of responses) {
+        if (response.status === "fulfilled") {
+            candidates.push(response.value);
+        } else {
+            console.warn(
+                "Tabelu jednog kola nije moguće preuzeti:",
+                response.reason?.message
+            );
+        }
+    }
+
+    // Uzimamo samo kompletne tabele koje
+    // sadrže i FK Obilić.
+    const valid = candidates.filter(
+        candidate =>
+            candidate.standings.length >= 10 &&
+            candidate.standings.some(
+                row => row.clubId === CLUB_ID
+            )
+    );
+
+    function totalPlayed(candidate) {
+        return candidate.standings.reduce(
+            (total, row) => total + row.played,
+            0
+        );
+    }
+
+    valid.sort(
+        (a, b) => totalPlayed(b) - totalPlayed(a)
+    );
+
+    const best = valid[0];
+
+    if (!best) {
+        throw new Error(
+            "Nije pronađena ispravna tabela Potiske lige."
+        );
+    }
+
+    const obilic = best.standings.find(
+        row => row.clubId === CLUB_ID
+    );
+
+    // Ako je tabela starija od dostupnih
+    // rezultata kluba, ne dozvoljavamo
+    // upis pogrešnih podataka u JSON.
+    if (obilic.played < playedMatches.length) {
+        throw new Error(
+            `Tabela je zastarela: ${obilic.played} utakmica, ` +
+            `a pronađeno je ${playedMatches.length} ` +
+            "odigranih utakmica kluba. " +
+            "Prethodni football.json ostaje sačuvan."
+        );
+    }
+
+    console.log(
+        `Tabela: ${best.label}; ` +
+        `Obilić ${obilic.played} utakmica, ` +
+        `${obilic.points} bodova.`
+    );
+
+    return best.standings;
+}
+
 exports.handler =
 async function () {
 
@@ -2212,11 +2339,12 @@ async function () {
            TABELA
         ============================== */
 
-        const standings =
 
-            parseStandings(
-                leagueHtml
-            );
+const standings = await fetchLatestStandings(
+    leagueHtml,
+    clubHtml
+);
+
 
 
         /* ==============================
