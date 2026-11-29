@@ -9,7 +9,7 @@
     "id": 787,
     "name": "Obilić"
   },
-  "updatedAt": "2026-11-28T18:31:06.565Z",
+  "updatedAt": "2026-11-29T00:01:46.592Z",
   "obilicStanding": {
     "position": 3,
     "clubId": 787,
@@ -368,6 +368,30 @@
       "status": "finished"
     },
     {
+      "id": 889593,
+      "round": null,
+      "home": "Slavija",
+      "away": "Obilić",
+      "startDate": null,
+      "location": "",
+      "url": "https://srbijasport.net/game/889593-slavija-obilic",
+      "homeScore": null,
+      "awayScore": null,
+      "status": "scheduled"
+    },
+    {
+      "id": 889580,
+      "round": null,
+      "home": "Đala 1922",
+      "away": "Obilić",
+      "startDate": null,
+      "location": "",
+      "url": "https://srbijasport.net/game/889580--ala-1922-obilic",
+      "homeScore": null,
+      "awayScore": null,
+      "status": "scheduled"
+    },
+    {
       "id": 889567,
       "round": null,
       "home": "Bačka",
@@ -486,30 +510,6 @@
       "homeScore": null,
       "awayScore": null,
       "status": "scheduled"
-    },
-    {
-      "id": 889593,
-      "round": null,
-      "home": "Slavija",
-      "away": "Obilić",
-      "startDate": null,
-      "location": "",
-      "url": "https://srbijasport.net/game/889593-slavija-obilic",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled"
-    },
-    {
-      "id": 889580,
-      "round": null,
-      "home": "Đala 1922",
-      "away": "Obilić",
-      "startDate": null,
-      "location": "",
-      "url": "https://srbijasport.net/game/889580--ala-1922-obilic",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled"
     }
   ],
   "lastMatch": {
@@ -525,13 +525,13 @@
     "status": "finished"
   },
   "nextMatch": {
-    "id": 889567,
+    "id": 889593,
     "round": null,
-    "home": "Bačka",
+    "home": "Slavija",
     "away": "Obilić",
     "startDate": null,
     "location": "",
-    "url": "https://srbijasport.net/game/889567-backa-obilic",
+    "url": "https://srbijasport.net/game/889593-slavija-obilic",
     "homeScore": null,
     "awayScore": null,
     "status": "scheduled"
