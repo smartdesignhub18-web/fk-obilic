@@ -1,3 +1,4 @@
+
 name: Ažuriranje fudbalskih podataka
 
 on:
@@ -21,6 +22,29 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      # Dijagnostika se pokrece samo rucno.
+      # Redovno azuriranje ostaje na 15 minuta.
+      - name: Proveri pristup Srbijasport-u
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          for url in \
+            "https://srbijasport.net/league/8794-potiska-medjuopstinska-liga" \
+            "https://srbijasport.net/club/787-obilic" \
+            "https://srbijasport.net/league/8794-potiska-medjuopstinska-liga/round/13"
+          do
+            echo "--------------------------------"
+            echo "Provera: $url"
+
+            curl -L -sS --max-time 20 \
+              -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36" \
+              -H "Accept: text/html,application/xhtml+xml,application/json" \
+              -H "Accept-Language: sr-RS,sr;q=0.9,en-US;q=0.8,en;q=0.7,hr;q=0.6" \
+              -o /dev/null \
+              -w "HTTP status: %{http_code}\n" \
+              "$url" || true
+          done
 
       - name: Ažuriraj fudbalske podatke
         run: node scripts/update-football.js
