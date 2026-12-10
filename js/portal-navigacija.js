@@ -1,3 +1,4 @@
+
 /* =========================================================
    FK OBILIĆ
    PORTAL - NAVIGACIJA
@@ -8,17 +9,10 @@
     document.addEventListener(
         "DOMContentLoaded",
         () => {
-
-            /*
-                Čekamo da portal-igraci.js
-                napravi sekciju igrača.
-            */
-
             setTimeout(
                 setupPortalNavigation,
                 0
             );
-
         }
     );
 
@@ -26,34 +20,19 @@
     function setupPortalNavigation() {
 
         const welcome =
-            document.querySelector(
-                ".portal-welcome"
-            );
-
+            document.querySelector(".portal-welcome");
 
         const dashboard =
-            document.querySelector(
-                ".portal-dashboard-grid"
-            );
-
+            document.querySelector(".portal-dashboard-grid");
 
         const teamSection =
-            document.querySelector(
-                "#portal-team-section"
-            );
-
+            document.querySelector("#portal-team-section");
 
         const trainingList =
-            document.querySelector(
-                "#portal-training-list"
-            );
-
+            document.querySelector("#portal-training-list");
 
         const calendarSection =
-            trainingList
-                ?.closest(
-                    ".portal-section"
-                );
+            trainingList?.closest(".portal-section");
 
 
         if (
@@ -62,29 +41,22 @@
             !teamSection ||
             !calendarSection
         ) {
-
             console.warn(
                 "Portal navigation: sekcije nisu pronađene."
             );
-
             return;
-
         }
 
 
-        /* =================================================
+        /* ==========================================
            NAVIGACIJA
-        ================================================= */
+        ========================================== */
 
         const navigation =
-            document.createElement(
-                "nav"
-            );
-
+            document.createElement("nav");
 
         navigation.className =
             "portal-view-navigation";
-
 
         navigation.setAttribute(
             "aria-label",
@@ -101,48 +73,31 @@
             >
 
                 <span class="portal-view-icon">
-
                     <svg viewBox="0 0 24 24">
-
                         <rect
-                            x="3"
-                            y="3"
-                            width="7"
-                            height="7"
+                            x="3" y="3"
+                            width="7" height="7"
                             rx="1"
                         />
-
                         <rect
-                            x="14"
-                            y="3"
-                            width="7"
-                            height="7"
+                            x="14" y="3"
+                            width="7" height="7"
                             rx="1"
                         />
-
                         <rect
-                            x="3"
-                            y="14"
-                            width="7"
-                            height="7"
+                            x="3" y="14"
+                            width="7" height="7"
                             rx="1"
                         />
-
                         <rect
-                            x="14"
-                            y="14"
-                            width="7"
-                            height="7"
+                            x="14" y="14"
+                            width="7" height="7"
                             rx="1"
                         />
-
                     </svg>
-
                 </span>
 
-                <span>
-                    ПРЕГЛЕД
-                </span>
+                <span>ПРЕГЛЕД</span>
 
             </button>
 
@@ -154,36 +109,19 @@
             >
 
                 <span class="portal-view-icon">
-
                     <svg viewBox="0 0 24 24">
-
-                        <circle
-                            cx="8"
-                            cy="8"
-                            r="3"
-                        />
-
-                        <circle
-                            cx="16"
-                            cy="8"
-                            r="3"
-                        />
-
+                        <circle cx="8" cy="8" r="3"/>
+                        <circle cx="16" cy="8" r="3"/>
                         <path
                             d="M3 20v-2a5 5 0 0 1 10 0v2"
                         />
-
                         <path
                             d="M13 18a5 5 0 0 1 8 0v2"
                         />
-
                     </svg>
-
                 </span>
 
-                <span>
-                    ИГРАЧИ
-                </span>
+                <span>ИГРАЧИ</span>
 
             </button>
 
@@ -195,72 +133,48 @@
             >
 
                 <span class="portal-view-icon">
-
                     <svg viewBox="0 0 24 24">
-
                         <rect
-                            x="3"
-                            y="5"
-                            width="18"
-                            height="16"
+                            x="3" y="5"
+                            width="18" height="16"
                             rx="2"
                         />
-
                         <path d="M8 3v4"/>
                         <path d="M16 3v4"/>
                         <path d="M3 10h18"/>
-
                     </svg>
-
                 </span>
 
-                <span>
-                    КАЛЕНДАР
-                </span>
+                <span>КАЛЕНДАР</span>
 
-
-                
             </button>
 
-            
-<button
-    type="button"
-    id="portal-management-tab"
-    class="portal-view-button"
-    data-portal-view="management"
-    hidden
->
 
-    <span class="portal-view-icon">
+            <button
+                type="button"
+                id="portal-management-tab"
+                class="portal-view-button"
+                data-portal-view="management"
+                hidden
+            >
 
-        <svg viewBox="0 0 24 24">
+                <span class="portal-view-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect
+                            x="3" y="3"
+                            width="18" height="18"
+                            rx="2"
+                        />
+                        <path d="M3 9h18"/>
+                        <path d="M9 9v12"/>
+                        <path d="M13 14h4"/>
+                        <path d="M13 18h4"/>
+                    </svg>
+                </span>
 
-            <rect
-                x="3"
-                y="3"
-                width="18"
-                height="18"
-                rx="2"
-            />
+                <span>РУКОВОДСТВО</span>
 
-            <path d="M3 9h18"/>
-
-            <path d="M9 9v12"/>
-
-            <path d="M13 14h4"/>
-
-            <path d="M13 18h4"/>
-
-        </svg>
-
-    </span>
-
-    <span>
-        УПРАВА
-    </span>
-
-</button>
-
+            </button>
 
         `;
 
@@ -271,292 +185,346 @@
         );
 
 
-/* ==========================================
-   PORTAL - SEKCIJA UPRAVE
-========================================== */
+        /* ==========================================
+           PORTAL - SEKCIJA RUKOVODSTVA
+        ========================================== */
 
-const managementSection =
-    document.createElement("section");
+        const managementSection =
+            document.createElement("section");
 
-managementSection.id =
-    "portal-management-section";
+        managementSection.id =
+            "portal-management-section";
 
-managementSection.className =
-    "portal-section portal-management-section";
+        managementSection.className =
+            "portal-section portal-management-section";
 
-managementSection.hidden = true;
+        managementSection.hidden = true;
 
-managementSection.innerHTML = `
 
-    <div class="portal-section-heading">
+        managementSection.innerHTML = `
 
-        <div>
+            <div class="portal-section-heading">
 
-            <span>
-                АДМИНИСТРАЦИЈА КЛУБА
-            </span>
+                <div>
 
-            <h2>
-                УПРАВА ФК ОБИЛИЋ
-            </h2>
+                    <span>
+                        АДМИНИСТРАЦИЈА КЛУБА
+                    </span>
 
-            <p>
-                Управљање спонзорима,
-                уговорима, документацијом
-                и пословањем клуба.
-            </p>
+                    <h2>
+                        РУКОВОДСТВО ФК ОБИЛИЋА
+                    </h2>
 
-        </div>
+                    <p>
+                        Управљање спонзорима,
+                        уговорима, документацијом
+                        и пословањем клуба.
+                    </p>
 
-    </div>
+                </div>
 
+            </div>
 
-    <div class="portal-management-grid">
 
-        <article class="portal-management-card">
+            <div class="portal-management-grid">
 
-            <span>01 / ПАРТНЕРСТВА</span>
+                <article class="portal-management-card">
 
-            <h3>СПОНЗОРИ</h3>
+                    <span>
+                        01 / ПАРТНЕРСТВА
+                    </span>
 
-            <p>
-                Евиденција спонзора,
-                сарадње, уговорених
-                износа и уплата.
-            </p>
+                    <h3>
+                        СПОНЗОРИ
+                    </h3>
 
-        </article>
+                    <p>
+                        Евиденција спонзора,
+                        сарадње, уговорених
+                        износа и уплата.
+                    </p>
 
+                </article>
 
-        <article class="portal-management-card">
 
-            <span>02 / ПРАВНИ ПОСЛОВИ</span>
+                <article class="portal-management-card">
 
-            <h3>УГОВОРИ</h3>
+                    <span>
+                        02 / ПРАВНИ ПОСЛОВИ
+                    </span>
 
-            <p>
-                Уговори са спонзорима,
-                тренерима и другим
-                сарадницима клуба.
-            </p>
+                    <h3>
+                        УГОВОРИ
+                    </h3>
 
-        </article>
+                    <p>
+                        Уговори са спонзорима,
+                        тренерима и другим
+                        сарадницима клуба.
+                    </p>
 
+                </article>
 
-        <article class="portal-management-card">
 
-            <span>03 / АРХИВА</span>
+                <article class="portal-management-card">
 
-            <h3>ДОКУМЕНТА</h3>
+                    <span>
+                        03 / АРХИВА
+                    </span>
 
-            <p>
-                Статут, записници,
-                одлуке управе и
-                остала документа.
-            </p>
+                    <h3>
+                        ДОКУМЕНТА
+                    </h3>
 
-        </article>
+                    <p>
+                        Статут, записници,
+                        одлуке руководства и
+                        остала документа.
+                    </p>
 
+                </article>
 
-        <article class="portal-management-card">
 
-            <span>04 / ПОСЛОВАЊЕ</span>
+                <article class="portal-management-card">
 
-            <h3>ФИНАНСИЈЕ</h3>
+                    <span>
+                        04 / ПОСЛОВАЊЕ
+                    </span>
 
-            <p>
-                Приходи, расходи,
-                чланарине и финансијски
-                преглед клуба.
-            </p>
+                    <h3>
+                        ФИНАНСИЈЕ
+                    </h3>
 
-        </article>
+                    <p>
+                        Приходи, расходи,
+                        чланарине и финансијски
+                        преглед клуба.
+                    </p>
 
+                </article>
 
-        <article class="portal-management-card">
 
-            <span>05 / ОРГАНИЗАЦИЈА</span>
+                <article class="portal-management-card">
 
-            <h3>ОБАВЕЗЕ</h3>
+                    <span>
+                        05 / ОРГАНИЗАЦИЈА
+                    </span>
 
-            <p>
-                Задаци, важни рокови,
-                регистрације и
-                подсетници.
-            </p>
+                    <h3>
+                        ОБАВЕЗЕ
+                    </h3>
 
-        </article>
+                    <p>
+                        Задаци, важни рокови,
+                        регистрације и
+                        подсетници.
+                    </p>
 
+                </article>
 
-        <article class="portal-management-card">
 
-            <span>06 / КЛУПСКА СТРУКТУРА</span>
+                <article class="portal-management-card">
 
-            <h3>ЧЛАНОВИ КЛУБА</h3>
+                    <span>
+                        06 / КЛУПСКА СТРУКТУРА
+                    </span>
 
-            <p>
-                Преглед управе,
-                тренера и корисничких
-                приступа порталу.
-            </p>
+                    <h3>
+                        ЧЛАНОВИ КЛУБА
+                    </h3>
 
-        </article>
+                    <p>
+                        Преглед руководства,
+                        тренера и корисничких
+                        приступа порталу.
+                    </p>
 
-    </div>
+                </article>
 
-`;
+            </div>
 
-calendarSection.insertAdjacentElement(
-    "afterend",
-    managementSection
-);
+        `;
 
 
-/* ==========================================
-   PROVERA PRISTUPA UPRAVI
-========================================== */
-
-const managementButton =
-    navigation.querySelector(
-        "#portal-management-tab"
-    );
-
-const managementSb =
-    window.fkObilicSupabase;
-
-let managementAllowed = false;
-
-let managementCheckVersion = 0;
-
-
-function setManagementAccess(allowed) {
-
-    managementAllowed = allowed;
-
-    managementButton.hidden = !allowed;
-
-    navigation.classList.toggle(
-        "portal-has-management",
-        allowed
-    );
-
-    if (
-        !allowed &&
-        !managementSection.hidden
-    ) {
-
-        showPortalView(
-            "overview",
-            false
+        calendarSection.insertAdjacentElement(
+            "afterend",
+            managementSection
         );
 
-    }
 
-}
+        /* ==========================================
+           PROVERA PRISTUPA RUKOVODSTVU
+        ========================================== */
 
+        const managementButton =
+            navigation.querySelector(
+                "#portal-management-tab"
+            );
 
-async function checkManagementAccess() {
+        const managementSb =
+            window.fkObilicSupabase;
 
-    const version = ++managementCheckVersion;
+        let managementAllowed = false;
 
-    try {
-
-        if (!managementSb) {
-            setManagementAccess(false);
-            return;
-        }
-
-        const {
-            data: { session },
-            error: sessionError
-        } = await managementSb.auth.getSession();
-
-        if (version !== managementCheckVersion) {
-            return;
-        }
-
-        if (sessionError || !session?.user) {
-            setManagementAccess(false);
-            return;
-        }
-
-        const { data: profile, error } =
-            await managementSb
-                .from("portal_korisnici")
-                .select("uloga,aktivan")
-                .eq("user_id", session.user.id)
-                .maybeSingle();
-
-        if (version !== managementCheckVersion) {
-            return;
-        }
-
-        if (error) {
-            throw error;
-        }
-
-        const allowed =
-            profile?.aktivan === true &&
-            String(profile?.uloga || "")
-                .trim()
-                .toUpperCase() === "UPRAVA";
-
-        setManagementAccess(allowed);
-
-    } catch (error) {
-
-        console.error(
-            "Management access error:",
-            error
-        );
-
-        if (version === managementCheckVersion) {
-            setManagementAccess(false);
-        }
-
-    }
-
-}
+        let managementCheckVersion = 0;
 
 
-/* Provera nakon prijave i odjave */
+        function setManagementAccess(allowed) {
 
-if (managementSb) {
+            managementAllowed = allowed;
 
-    managementSb.auth.onAuthStateChange(
-        (event, session) => {
+            managementButton.hidden = !allowed;
 
-            if (event === "SIGNED_OUT") {
-
-                managementCheckVersion++;
-
-                setManagementAccess(false);
-
-                return;
-
-            }
+            navigation.classList.toggle(
+                "portal-has-management",
+                allowed
+            );
 
             if (
-                (
-                    event === "SIGNED_IN" ||
-                    event === "INITIAL_SESSION"
-                ) &&
-                session?.user
+                !allowed &&
+                !managementSection.hidden
             ) {
-
-                setTimeout(
-                    checkManagementAccess,
-                    0
+                showPortalView(
+                    "overview",
+                    false
                 );
+            }
+
+        }
+
+
+        async function checkManagementAccess() {
+
+            const version =
+                ++managementCheckVersion;
+
+            try {
+
+                if (!managementSb) {
+                    setManagementAccess(false);
+                    return;
+                }
+
+                const {
+                    data: { session },
+                    error: sessionError
+                } =
+                    await managementSb.auth.getSession();
+
+                if (
+                    version !== managementCheckVersion
+                ) {
+                    return;
+                }
+
+                if (
+                    sessionError ||
+                    !session?.user
+                ) {
+                    setManagementAccess(false);
+                    return;
+                }
+
+                const {
+                    data: profile,
+                    error
+                } =
+                    await managementSb
+                        .from("portal_korisnici")
+                        .select("uloga,aktivan")
+                        .eq(
+                            "user_id",
+                            session.user.id
+                        )
+                        .maybeSingle();
+
+                if (
+                    version !== managementCheckVersion
+                ) {
+                    return;
+                }
+
+                if (error) {
+                    throw error;
+                }
+
+                /*
+                   VAŽNO:
+                   Interna uloga UPRAVA ostaje ista.
+                   Menjamo samo naziv koji se vidi.
+                */
+
+                const allowed =
+                    profile?.aktivan === true &&
+                    String(
+                        profile?.uloga || ""
+                    )
+                        .trim()
+                        .toUpperCase() === "UPRAVA";
+
+                setManagementAccess(allowed);
+
+            } catch (error) {
+
+                console.error(
+                    "Management access error:",
+                    error
+                );
+
+                if (
+                    version === managementCheckVersion
+                ) {
+                    setManagementAccess(false);
+                }
 
             }
 
         }
-    );
 
-}
 
-checkManagementAccess();
+        /* ==========================================
+           PROVERA NAKON PRIJAVE I ODJAVE
+        ========================================== */
+
+        if (managementSb) {
+
+            managementSb.auth.onAuthStateChange(
+                (event, session) => {
+
+                    if (event === "SIGNED_OUT") {
+
+                        managementCheckVersion++;
+
+                        setManagementAccess(false);
+
+                        return;
+                    }
+
+                    if (
+                        (
+                            event === "SIGNED_IN" ||
+                            event === "INITIAL_SESSION"
+                        ) &&
+                        session?.user
+                    ) {
+                        setTimeout(
+                            checkManagementAccess,
+                            0
+                        );
+                    }
+
+                }
+            );
+
+        }
+
+
+        checkManagementAccess();
+
+
+        /* ==========================================
+           DUGMAD NAVIGACIJE
+        ========================================== */
 
         const buttons =
             navigation.querySelectorAll(
@@ -564,27 +532,26 @@ checkManagementAccess();
             );
 
 
-        buttons.forEach(
-            button => {
+        buttons.forEach(button => {
 
-                button.addEventListener(
-                    "click",
-                    () => {
+            button.addEventListener(
+                "click",
+                () => {
 
-                        showPortalView(
-                            button.dataset
-                                .portalView,
-                            true
-                        );
+                    showPortalView(
+                        button.dataset.portalView,
+                        true
+                    );
 
-                    }
-                );
+                }
+            );
 
-            }
-        );
+        });
 
 
-        /* POČETNO STANJE */
+        /* ==========================================
+           POCETNI PRIKAZ
+        ========================================== */
 
         showPortalView(
             "overview",
@@ -592,131 +559,90 @@ checkManagementAccess();
         );
 
 
-        /* =================================================
-           PRIKAZ SEKCIJE
-        ================================================= */
+        /* ==========================================
+           PRIKAZ IZABRANE SEKCIJE
+        ========================================== */
 
         function showPortalView(
             view,
             shouldScroll
         ) {
 
-/* Pristup upravi samo za ovlascene */
-
-if (
-    view === "management" &&
-    !managementAllowed
-) {
-
-    return;
-
-}
+            if (
+                view === "management" &&
+                !managementAllowed
+            ) {
+                return;
+            }
 
 
-/* Prikaz posebne sekcije uprave */
-
-managementSection.hidden =
-    view !== "management";
+            managementSection.hidden =
+                view !== "management";
 
 
-document.body.classList.toggle(
-    "portal-management-open",
-    view === "management"
-);
+            document.body.classList.toggle(
+                "portal-management-open",
+                view === "management"
+            );
+
 
             dashboard.hidden =
-                view !==
-                "overview";
-
+                view !== "overview";
 
             teamSection.hidden =
-                view !==
-                "players";
-
+                view !== "players";
 
             calendarSection.hidden =
-                view !==
-                "calendar";
+                view !== "calendar";
 
 
-            buttons.forEach(
-                button => {
+            buttons.forEach(button => {
 
-                    const active =
-                        button.dataset
-                            .portalView ===
-                        view;
+                const active =
+                    button.dataset.portalView === view;
 
+                button.classList.toggle(
+                    "active",
+                    active
+                );
 
-                    button.classList.toggle(
-                        "active",
-                        active
-                    );
+                button.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
 
-
-                    button.setAttribute(
-                        "aria-pressed",
-                        String(active)
-                    );
-
-                }
-            );
+            });
 
 
             if (!shouldScroll) {
-
                 return;
-
             }
 
 
-            let target =
-                dashboard;
+            let target = dashboard;
 
 
-            if (
-                view ===
-                "players"
-            ) {
+            if (view === "players") {
+                target = teamSection;
+            }
 
-                target =
-                    teamSection;
+            if (view === "calendar") {
+                target = calendarSection;
+            }
 
+            if (view === "management") {
+                target = managementSection;
             }
 
 
-            if (
-                view ===
-                "calendar"
-            ) {
+            requestAnimationFrame(() => {
 
-                target =
-                    calendarSection;
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
 
-            }
-
-if (
-    view === "management"
-) {
-
-    target = managementSection;
-
-}
-
-
-            requestAnimationFrame(
-                () => {
-
-                    target.scrollIntoView({
-                        behavior:
-                            "smooth",
-
-                        block:
-                            "start"
-                    });
-
-                }
-            );
+            });
 
         }
 

@@ -12,12 +12,14 @@
     if (!sb) return;
 
     
+
 const TEAM_NAMES = {
     pioniri: "ПИОНИРИ",
-    petlici: "ПЕТЛИЋИ 1",
-    "petlici-2": "ПЕТЛИЋИ",
-    "najmladji-petlici": "НАЈМЛАЂИ ПЕТЛИЋИ"
+    petlici: "ФУДБАЛ 9",
+    "petlici-2": "ФУДБАЛ 7",
+    "najmladji-petlici": "ПЕТЛИЋИ"
 };
+
 
 
     const DEFAULT_PHOTO = "images/grb.png";

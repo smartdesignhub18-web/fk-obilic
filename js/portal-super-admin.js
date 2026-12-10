@@ -276,7 +276,7 @@
                         </label>
 
                         <select id="fk-sa-role">
-                            <option value="UPRAVA">УПРАВА</option>
+                            <option value="UPRAVA">РУКОВОДСТВО</option>
                             <option value="TRENER">ТРЕНЕР</option>
                             <option value="IGRAČ">ИГРАЧ</option>
                         </select>
@@ -499,7 +499,7 @@ sb.from("igraci")
             const matches = matchResult.data || [];
 
             const roleTitle = {
-                UPRAVA: "УПРАВА",
+                UPRAVA: "РУКОВОДСТВО",
                 TRENER: "ТРЕНЕР",
                 "IGRAČ": "ИГРАЧ"
             }[role];

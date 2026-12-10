@@ -19,7 +19,7 @@
   window.__fkUpravaNaloziLoaded = true;
 
   const ROLES = {
-    UPRAVA: "Управа",
+    UPRAVA: "Руководство",
     TRENER: "Тренер",
     "IGRAČ": "Играч"
   };
@@ -124,7 +124,7 @@
     return [
       ["СВИ НАЛОЗИ", total],
       ["АКТИВНИ", enabled],
-      ["АКТИВНА УПРАВА", activeManagers()],
+      ["АКТИВНО РУКОВОДСТВО", activeManagers()],
       ["НЕАКТИВНИ", total - enabled]
     ].map(([name, count]) => `
       <div class="portal-account-stat">
@@ -435,7 +435,7 @@ function selectionOptions(a) {
           type="button"
           data-action="back"
         >
-          ← НАЗАД НА УПРАВУ
+          ← НАЗАД НА РУКОВОДСТВО
         </button>
 
         <span>

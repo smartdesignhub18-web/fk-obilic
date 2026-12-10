@@ -1051,6 +1051,12 @@
             );
 
 
+const prikazUloge =
+    role === "UPRAVA"
+        ? "РУКОВОДСТВО"
+        : role;
+
+
         const selection =
             currentSelection
                 ?.naziv ||
@@ -1070,12 +1076,11 @@
         }
 
 
-        if (headerRole) {
+       
+if (headerRole) {
+    headerRole.textContent = prikazUloge;
+}
 
-            headerRole.textContent =
-                role;
-
-        }
 
 
         if (welcomeName) {
@@ -1086,12 +1091,9 @@
         }
 
 
-        if (roleBadge) {
-
-            roleBadge.textContent =
-                role;
-
-        }
+if (roleBadge) {
+    roleBadge.textContent = prikazUloge;
+}
 
 
         if (selectionBadge) {

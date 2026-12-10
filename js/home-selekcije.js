@@ -1,3 +1,4 @@
+
 /* =========================================================
    FK OBILIĆ NOVI KNEŽEVAC
    SELEKCIJE NA POČETNOJ
@@ -36,28 +37,21 @@ async function loadHomeSelections() {
             "#home-teams-grid"
         );
 
-
     if (!container) {
         return;
     }
 
-
     container.innerHTML = `
-
         <div class="team-data-empty">
             Учитавање селекција...
         </div>
-
     `;
-
 
     try {
 
-        const url =
-            new URL(
-                `${HOME_SELECTIONS_SUPABASE_URL}/rest/v1/selekcije`
-            );
-
+        const url = new URL(
+            `${HOME_SELECTIONS_SUPABASE_URL}/rest/v1/selekcije`
+        );
 
         url.searchParams.set(
             "select",
@@ -73,187 +67,159 @@ async function loadHomeSelections() {
             ].join(",")
         );
 
-
         url.searchParams.set(
             "aktivna",
             "eq.true"
         );
-
 
         url.searchParams.set(
             "order",
             "redosled.asc,naziv.asc"
         );
 
+        const response = await fetch(
+            url.toString(),
+            {
+                method: "GET",
 
-        const response =
-            await fetch(
-                url.toString(),
-                {
-                    method:
-                        "GET",
+                headers: {
+                    "apikey":
+                        HOME_SELECTIONS_SUPABASE_KEY,
 
-                    headers: {
+                    "Authorization":
+                        `Bearer ${HOME_SELECTIONS_SUPABASE_KEY}`,
 
-                        "apikey":
-                            HOME_SELECTIONS_SUPABASE_KEY,
+                    "Accept":
+                        "application/json"
+                },
 
-                        "Authorization":
-                            `Bearer ${HOME_SELECTIONS_SUPABASE_KEY}`,
-
-                        "Accept":
-                            "application/json"
-
-                    },
-
-                    cache:
-                        "no-store"
-                }
-            );
-
+                cache: "no-store"
+            }
+        );
 
         if (!response.ok) {
-
             throw new Error(
                 `HTTP ${response.status}`
             );
-
         }
-
 
         const selections =
             await response.json();
-
 
         if (
             !Array.isArray(selections) ||
             selections.length === 0
         ) {
-
-            showHomeSelectionsEmpty(
-                container
-            );
-
+            showHomeSelectionsEmpty(container);
             return;
-
         }
 
+        container.innerHTML = selections
+            .map(createHomeSelectionCard)
+            .join("");
 
-        container.innerHTML =
-            selections
-                .map(
-                    createHomeSelectionCard
-                )
-                .join("");
-
-    }
-
-    catch (error) {
+    } catch (error) {
 
         console.error(
             "Грешка при учитавању селекција на почетној:",
             error
         );
 
-
         container.innerHTML = `
-
             <div class="team-data-empty">
                 Селекције тренутно нису доступне.
             </div>
-
         `;
-
     }
+}
+
+
+/* =========================================================
+   NOVI NAZIVI SELEKCIJA
+   Privremeno mapiranje prikaza.
+
+   Originalni kod i ID ostaju nepromenjeni.
+========================================================= */
+
+
+function getHomeSelectionName(selection) {
+
+    const namesByCode = {
+        "prvi-tim": "ПРВИ ТИМ",
+        "pioniri": "ПИОНИРИ",
+        "petlici": "ФУДБАЛ 9",
+        "petlici-2": "ФУДБАЛ 7",
+        "najmladji-petlici": "ПЕТЛИЋИ"
+    };
+
+    const code = String(
+        selection.kod || ""
+    ).trim();
+
+    return namesByCode[code] ||
+        selection.naziv ||
+        "Селекција";
 
 }
+
 
 
 /* =========================================================
    KARTICA SELEKCIJE
 ========================================================= */
 
-function createHomeSelectionCard(
-    selection
-) {
+function createHomeSelectionCard(selection) {
 
-    const code =
-        selection.kod ||
-        "";
-
+    const code = String(
+        selection.kod || ""
+    );
 
     const name =
-        selection.naziv ||
-        "Селекција";
-
+        getHomeSelectionName(selection);
 
     const isFirstTeam =
         code === "prvi-tim";
 
-
-    const description =
-        selection.opis ||
-        (
-            isFirstTeam
-                ? "Сениорска екипа ФК Обилић."
-                : "Млађа селекција ФК Обилић."
-        );
-
-
     /*
-        Ako selekcija ima svoju fotografiju,
-        koristimo nju.
-
-        Ako nema fotografiju,
-        prikazujemo teren.
+        Zadržavamo postojeće fotografije.
+        Ako nema fotografije, prikazujemo teren.
     */
 
     const image =
         selection.fotografija ||
         "images/teren.webp";
 
-
     /*
-        PRVI TIM vodi na ekipе.html.
-
-        Sve mlađe selekcije vode
-        na dinamičku stranicu selekcije.
+        Postojeći linkovi ostaju nepromenjeni.
+        Ne menjamo kodove selekcija.
     */
 
-    const href =
-        isFirstTeam
-            ? "ekipe.html#prvi-tim"
-            : `selekcija.html?kod=${encodeURIComponent(code)}`;
+    const href = isFirstTeam
+        ? "ekipe.html#prvi-tim"
+        : `selekcija.html?kod=${encodeURIComponent(code)}`;
 
+    const label = isFirstTeam
+        ? "СЕНИОРИ"
+        : "МЛАЂЕ СЕЛЕКЦИЈЕ";
 
-    const label =
-        isFirstTeam
-            ? "СЕНИОРИ"
-            : "МЛАЂЕ СЕЛЕКЦИЈЕ";
-
+    /*
+        Sada sve kartice imaju isti tekst dugmeta.
+    */
 
     const linkText =
-        isFirstTeam
-            ? "ПОГЛЕДАЈ ЕКИПУ"
-            : "ПОГЛЕДАЈ СЕЛЕКЦИЈУ";
+        "ПОГЛЕДАЈ СЕЛЕКЦИЈУ";
 
-
-    const year =
-        selection.godiste
-            ? `
-
-                <span class="home-team-card-year">
-                    ${escapeHomeSelectionHtml(
-                        selection.godiste
-                    )}
-                </span>
-
-            `
-            : "";
-
+    const year = selection.godiste
+        ? `
+            <span class="home-team-card-year">
+                ${escapeHomeSelectionHtml(
+                    selection.godiste
+                )}
+            </span>
+        `
+        : "";
 
     return `
-
         <a
             href="${escapeHomeSelectionAttribute(href)}"
             class="
@@ -280,26 +246,17 @@ function createHomeSelectionCard(
 
             </div>
 
-
             <div class="home-team-card-content">
 
                 ${year}
-
 
                 <span class="home-team-card-label">
                     ${escapeHomeSelectionHtml(label)}
                 </span>
 
-
                 <h3 class="home-team-card-title">
                     ${escapeHomeSelectionHtml(name)}
                 </h3>
-
-
-                <p class="home-team-card-text">
-                    ${escapeHomeSelectionHtml(description)}
-                </p>
-
 
                 <span class="home-team-card-link">
 
@@ -314,9 +271,7 @@ function createHomeSelectionCard(
             </div>
 
         </a>
-
     `;
-
 }
 
 
@@ -324,16 +279,12 @@ function createHomeSelectionCard(
    PRAZNO STANJE
 ========================================================= */
 
-function showHomeSelectionsEmpty(
-    container
-) {
+function showHomeSelectionsEmpty(container) {
 
     container.innerHTML = `
-
         <div class="team-data-empty">
             Тренутно нема активних селекција.
         </div>
-
     `;
 
 }
@@ -343,43 +294,20 @@ function showHomeSelectionsEmpty(
    BEZBEDAN ISPIS
 ========================================================= */
 
-function escapeHomeSelectionHtml(
-    value = ""
-) {
+function escapeHomeSelectionHtml(value = "") {
 
-    return String(
-        value
-    )
-        .replaceAll(
-            "&",
-            "&amp;"
-        )
-        .replaceAll(
-            "<",
-            "&lt;"
-        )
-        .replaceAll(
-            ">",
-            "&gt;"
-        )
-        .replaceAll(
-            '"',
-            "&quot;"
-        )
-        .replaceAll(
-            "'",
-            "&#039;"
-        );
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
 
 }
 
 
-function escapeHomeSelectionAttribute(
-    value = ""
-) {
+function escapeHomeSelectionAttribute(value = "") {
 
-    return escapeHomeSelectionHtml(
-        value
-    );
+    return escapeHomeSelectionHtml(value);
 
 }

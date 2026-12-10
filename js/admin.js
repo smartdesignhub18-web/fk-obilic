@@ -953,21 +953,23 @@ function populateAdminSelectionSelect(
        STARA / POSEBNA VREDNOST
     ===================================================== */
 
-    if (
-        currentValue &&
-        !existingNames.includes(
-            currentValue
-        ) &&
-        !additionalValues.includes(
-            currentValue
-        )
-    ) {
+    
+if (
+    selectedValue &&
+    !existingNames.includes(
+        selectedValue
+    ) &&
+    !additionalValues.includes(
+        selectedValue
+    )
+) {
 
-        additionalValues.push(
-            currentValue
-        );
+    additionalValues.push(
+        selectedValue
+    );
 
-    }
+}
+
 
 
     /* =====================================================
@@ -2660,7 +2662,7 @@ function sortPlayers(
         "ОДБРАНА":
             2,
 
-        "ВЕЗНИ РЕД":
+        "СРЕДИНА":
             3,
 
         "НАПАД":
@@ -2757,7 +2759,7 @@ function renderPlayerGroups(
 
         "ОДБРАНА",
 
-        "ВЕЗНИ РЕД",
+        "СРЕДИНА",
 
         "НАПАД"
 

@@ -252,7 +252,7 @@ function createSelectionCard(
             ? `
 
                 <strong class="team-card-link">
-                    ПОГЛЕДАЈ ЕКИПУ →
+                    ПОГЛЕДАЈ СЕЛЕКЦИЈУ →
                 </strong>
 
             `

@@ -1249,7 +1249,7 @@
 
 
                 <div class="portal-match-vs">
-                    VS
+                    -
                 </div>
 
 
@@ -1374,7 +1374,7 @@
 
 
                 <div class="portal-match-vs">
-                    VS
+                    -
                 </div>
 
 

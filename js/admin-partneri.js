@@ -606,7 +606,7 @@
                     <div>
 
                         <span>
-                            ПАРТНЕРИ КЛУБА
+                            ПРИЈАТЕЉИ КЛУБА
                         </span>
 
                         <h2 id="partner-admin-modal-title">

@@ -576,15 +576,74 @@ function renderFootballData(data) {
     }
 
 
-    /* SLEDEĆA UTAKMICA */
+   
+/* =========================================================
+   SLEDECA UTAKMICA - PO REDOSLEDU KOLA
+========================================================= */
 
-    if (data.nextMatch) {
+const pendingMatches = Array.isArray(data.matches)
+    ? data.matches.filter(match => {
 
-        renderNextMatch(
-            data.nextMatch
-        );
+        const hasResult =
+            match.homeScore != null &&
+            match.awayScore != null;
 
+        const finished =
+            match.status === "finished";
+
+        return !hasResult && !finished;
+
+    })
+    : [];
+
+/* Sortiramo neodigrane utakmice po kolima */
+
+pendingMatches.sort((a, b) => {
+
+    const roundA = parseInt(
+        getFootballRound(a), 10
+    );
+
+    const roundB = parseInt(
+        getFootballRound(b), 10
+    );
+
+    return (
+        (Number.isNaN(roundA) ? 999 : roundA) -
+        (Number.isNaN(roundB) ? 999 : roundB)
+    );
+
+});
+
+/* Biramo prvo neodigrano kolo */
+
+const nextMatch = pendingMatches.length
+    ? pendingMatches[0]
+    : (
+        !Array.isArray(data.matches)
+            ? data.nextMatch
+            : null
+    );
+
+if (nextMatch) {
+
+    renderNextMatch(nextMatch);
+
+} else {
+
+    const container =
+        document.querySelector("#next-match");
+
+    if (container) {
+        container.innerHTML = `
+            <div class="football-error">
+                Тренутно нема наредних утакмица.
+            </div>
+        `;
     }
+
+}
+
 
 
     /* UTAKMICE */
@@ -1044,7 +1103,7 @@ function renderNextMatch(match) {
             <div class="featured-match-center">
 
                 <span class="featured-vs">
-                    VS
+                    -
                 </span>
 
             </div>
@@ -1095,6 +1154,63 @@ function renderNextMatch(match) {
    SVE UTAKMICE / RASPORED
 ========================================================= */
 
+/* =========================================================
+   KOLA - POTISKA MEDJUOPSTINSKA LIGA 2026/27
+========================================================= */
+
+const FOOTBALL_ROUNDS_2026_27 = {
+    889462: 1,
+    889476: 3,
+    889478: 4,
+    889489: 5,
+    889493: 6,
+    889502: 7,
+    889508: 8,
+    889515: 9,
+    889523: 10,
+    889528: 11,
+    889538: 12,
+    889541: 13,
+
+    889553: 14,
+    889567: 16,
+    889569: 17,
+    889580: 18,
+    889584: 19,
+    889593: 20,
+    889599: 21,
+    889606: 22,
+    889614: 23,
+    889619: 24,
+    889629: 25,
+    889632: 26
+};
+
+function getFootballRound(match) {
+
+    if (
+        match.round !== null &&
+        match.round !== undefined &&
+        String(match.round).trim() !== ""
+    ) {
+        const value = String(match.round).trim();
+
+        return /^\d+$/.test(value)
+            ? `${value}. КОЛО`
+            : toCyrillic(value);
+    }
+
+    if (FOOTBALL_CONFIG.season !== "2026/27") {
+        return "";
+    }
+
+    const round = FOOTBALL_ROUNDS_2026_27[match.id];
+
+    return round
+        ? `${round}. КОЛО`
+        : "";
+}
+
 function renderMatches(matches) {
 
     const container =
@@ -1121,8 +1237,36 @@ function renderMatches(matches) {
     }
 
 
-    container.innerHTML =
-        matches.map(match => {
+   
+/* SORTIRANJE UTAKMICA PO BROJU KOLA */
+
+const sortedMatches = [...matches].sort((a, b) => {
+
+    const roundA = parseInt(
+        getFootballRound(a),
+        10
+    );
+
+    const roundB = parseInt(
+        getFootballRound(b),
+        10
+    );
+
+    const numberA = Number.isNaN(roundA)
+        ? Number.MAX_SAFE_INTEGER
+        : roundA;
+
+    const numberB = Number.isNaN(roundB)
+        ? Number.MAX_SAFE_INTEGER
+        : roundB;
+
+    return numberA - numberB;
+
+});
+
+container.innerHTML =
+    sortedMatches.map(match => {
+
 
             const finished =
                 match.homeScore !== null &&
@@ -1152,10 +1296,9 @@ function renderMatches(matches) {
                 getClubLogo(match.away);
 
 
-            const round =
-                match.round
-                    ? toCyrillic(match.round)
-                    : "";
+            
+const round = getFootballRound(match);
+
 
 
             return `
@@ -1259,7 +1402,7 @@ function renderMatches(matches) {
                                 `
                                 : `
                                     <span class="fixture-vs">
-                                        VS
+                                        -
                                     </span>
                                 `
                         }

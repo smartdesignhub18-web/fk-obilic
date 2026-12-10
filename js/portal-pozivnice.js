@@ -39,7 +39,7 @@ const ENABLE_INVITATIONS = true;
     const SOURCES = {
         igraci: "ИГРАЧ",
         strucni_stab: "ТРЕНЕР",
-        uprava: "УПРАВА"
+        uprava: "РУКОВОДСТВО"
     };
 
     const state = {
@@ -370,7 +370,7 @@ const ENABLE_INVITATIONS = true;
 
                     <div>
                         <span>
-                            ФК ОБИЛИЋ · УПРАВА
+                            ФК ОБИЛИЋ · РУКОВОДСТВО
                         </span>
 
                         <h2 id="fk-invite-title">
@@ -413,7 +413,7 @@ const ENABLE_INVITATIONS = true;
                             </option>
 
                             <option value="uprava">
-                                Управа
+                                Руководство
                             </option>
                         </select>
 
@@ -843,7 +843,7 @@ const ENABLE_INVITATIONS = true;
             safePhoto(person.fotografija);
 
         const selection = person.izvor === "uprava"
-            ? "Управа клуба"
+            ? "Руководство клуба"
             : (
                 person.selekcija ||
                 "Селекција није повезана"
